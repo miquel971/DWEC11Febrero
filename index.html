@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DWEC Quiz (UF1–UF7) — Teoría /4</title>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="titleBlock">
+        <h1>Quiz DWEC (UF1–UF7)</h1>
+        <p class="subtitle">Teoría (máx. 4 puntos) · Penalización: cada 3 fallos resta 1 acierto</p>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label for="numQuestions">Preguntas por test</label>
+          <select id="numQuestions" aria-label="Número de preguntas por test">
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20" selected>20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+          </select>
+        </div>
+
+        <button id="btnStart" class="btn primary" type="button">Iniciar test</button>
+        <button id="btnReset" class="btn" type="button" disabled>Reiniciar</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Panel de estado -->
+      <section class="panel stats" aria-label="Estado del quiz">
+        <div class="stat">
+          <span class="label">Banco total</span>
+          <span id="statBankTotal" class="value">—</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Banco restante</span>
+          <span id="statBankRemaining" class="value">—</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">En este test</span>
+          <span id="statInTest" class="value">0/0</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Aciertos</span>
+          <span id="statCorrect" class="value">0</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Fallos</span>
+          <span id="statWrong" class="value">0</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Penalización</span>
+          <span id="statPenalty" class="value">0</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Aciertos netos</span>
+          <span id="statNetCorrect" class="value">0</span>
+        </div>
+
+        <div class="stat">
+          <span class="label">Nota</span>
+          <span id="statGrade" class="value">0.00 / 4.00</span>
+        </div>
+      </section>
+
+      <!-- Tarjeta de pregunta -->
+      <section class="panel quiz" aria-label="Pregunta actual">
+        <div class="quizTop">
+          <div class="meta">
+            <span id="badgeUF" class="badge">UF—</span>
+            <span id="badgeDifficulty" class="badge subtle">—</span>
+          </div>
+
+          <div class="progress">
+            <span id="progressText">Pulsa “Iniciar test”</span>
+            <div class="bar" aria-hidden="true">
+              <div id="progressFill" class="fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="questionText" class="question">
+          Carga el banco de preguntas y pulsa “Iniciar test”.
+        </h2>
+
+        <div id="answers" class="answers" role="group" aria-label="Respuestas">
+          <!-- Botones A/B/C se pintan por JS -->
+        </div>
+
+        <div class="feedbackRow" aria-live="polite">
+          <div id="feedback" class="feedback neutral">
+            Aquí saldrá si has acertado (verde) o fallado (rojo) al seleccionar.
+          </div>
+
+          <div class="actions">
+            <button id="btnNext" class="btn primary" type="button" disabled>Siguiente</button>
+            <button id="btnEnd" class="btn danger" type="button" disabled>Terminar test</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen / info -->
+      <section class="panel summary" aria-label="Resumen">
+        <h3>Resumen</h3>
+        <ul class="summaryList">
+          <li>Acierto: la pregunta se elimina del banco.</li>
+          <li>Fallo: la pregunta vuelve al banco y puede reaparecer.</li>
+          <li>Nota: (Aciertos netos / Preguntas del test) × 4.</li>
+          <li>Penalización: cada 3 fallos resta 1 acierto (nunca baja de 0).</li>
+        </ul>
+
+        <div class="smallControls">
+          <button id="btnToggleReview" class="btn" type="button" disabled>Ver fallos de este test</button>
+          <button id="btnExport" class="btn" type="button" disabled>Exportar progreso (JSON)</button>
+          <button id="btnImport" class="btn" type="button" disabled>Importar progreso (JSON)</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+
+        <div id="reviewBox" class="reviewBox" hidden>
+          <h4>Fallos en este test</h4>
+          <div id="reviewList" class="reviewList">
+            <!-- Se rellena por JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="muted">
+    
+      </p>
+    </footer>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
